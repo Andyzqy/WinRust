@@ -5,8 +5,8 @@
 <p align="center"><b>Windows를 더 가볍게.</b><br>작업 표시줄, 파일 탐색기, 파일 검색, 작업 관리자를 Rust로 다시 만들었습니다. Windows 네이티브 방식으로 작고 빠르게 동작합니다.</p>
 
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/releases/latest"><img src="https://img.shields.io/github/v/release/HuhDept/WinRust?style=for-the-badge&logo=github&label=release&color=B7410E" alt="Latest release"></a>
-  <a href="https://github.com/HuhDept/WinRust/releases"><img src="https://img.shields.io/github/downloads/HuhDept/WinRust/total?style=for-the-badge&label=downloads&color=0078D4" alt="Downloads"></a>
+  <a href="https://github.com/Andyzqy/WinRust/releases/latest"><img src="https://img.shields.io/github/v/release/Andyzqy/WinRust?style=for-the-badge&logo=github&label=release&color=B7410E" alt="Latest release"></a>
+  <a href="https://github.com/Andyzqy/WinRust/releases"><img src="https://img.shields.io/github/downloads/Andyzqy/WinRust/total?style=for-the-badge&label=downloads&color=0078D4" alt="Downloads"></a>
   <a href="https://trendshift.io/repositories/364300?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-364300"><picture><source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/364300/daily?language=Rust&amp;theme=dark"><img src="https://trendshift.io/api/badge/trendshift/repositories/364300/daily?language=Rust" alt="WinRust | Trendshift" width="127" height="28"></picture></a>
   <a href="https://github.com/HuhDept/WinRust/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/HuhDept/WinRust/build.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=build" alt="Build"></a>
   <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/releases/latest"><b>WinRust.exe 다운로드</b></a> ·
+  <a href="https://github.com/Andyzqy/WinRust/releases/latest"><b>WinRust.exe 다운로드</b></a> ·
   <a href="#설치">설치</a> ·
   <a href="#설치되는-구성-요소">설치되는 구성 요소</a> ·
   <a href="#벤치마크">벤치마크</a> ·
@@ -29,6 +29,8 @@
   <a href="CODE_SIGNING.md">Code signing policy</a>
 </p>
 
+<p align="center"><a href="https://github.com/HuhDept/WinRust">원본 저장소 (HuhDept/WinRust)</a> · <a href="https://github.com/HuhDept/WinRust/releases">원본 릴리스</a></p>
+
 <p align="center"><a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a> · <a href="README.ja.md">日本語</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文（台灣）</a> · <b>한국어</b> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.de.md">Deutsch</a></p>
 
 <p align="center"><img src="docs/screenshots/taskbar.webp" alt="Normal 스타일의 WinRust 바탕 화면: 파란색과 주황색 배경 위의 Rust Explorer와 설정, 아래쪽 바에 표시된 앱 아이콘과 CPU, 메모리" width="100%"></p>
@@ -36,7 +38,7 @@
 > [!WARNING]
 > **먼저 확인하세요.** WinRust는 Windows Search를 끄고 작업 표시줄을 숨기며, 파일 탐색기를 셸에서 제외할 수 있습니다. 실행 파일은 코드 서명되지 않아 SmartScreen 경고가 표시될 수 있습니다. 설치 프로그램은 먼저 복원 지점 생성을 시도하지만(시스템 보호가 켜져 있을 때만, 24시간에 최대 한 번), 먼저 테스트용 PC나 가상 머신에서 사용해 보세요.
 >
-> [GitHub Releases](https://github.com/HuhDept/WinRust/releases)에서만 다운로드하세요. `winrust.com`은 공식 사이트가 아닙니다.
+> [GitHub Releases](https://github.com/Andyzqy/WinRust/releases)에서만 다운로드하세요. `winrust.com`은 공식 사이트가 아닙니다.
 
 <details>
 <summary><b>목차</b></summary>
@@ -89,7 +91,7 @@
 
 ## 설치
 
-1. [최신 릴리스](https://github.com/HuhDept/WinRust/releases/latest)에서 `WinRust.exe`를 다운로드합니다 (Windows 10/11, x64).
+1. [최신 릴리스](https://github.com/Andyzqy/WinRust/releases/latest)에서 `WinRust.exe`를 다운로드합니다 (Windows 10/11, x64).
 2. 관리자 권한으로 실행합니다.
 3. 창은 작은 바탕 화면이며, 그 위의 각 창과 작업 표시줄이 하나의 구성 요소입니다. 원하는 것을 클릭하고 **설치**를 누릅니다. WinRust가 없는 시스템에서는 디스크 분석, 사진 뷰어, 설정이 미리 선택되어 있으며, 이들은 Windows의 어떤 것도 대체하거나 제거하지 않습니다. 설치된 구성 요소를 클릭하면 제거 대상으로 선택됩니다. Windows의 무언가를 대체하거나 제거하기 전에 무엇이 바뀌는지 알려 주고 확인을 받습니다. 구성 요소는 올바른 순서로 설치되며, 하나가 실패하거나 건너뛰어도 나머지 설치는 계속됩니다. 마지막에 각 창에 결과가 표시됩니다.
 

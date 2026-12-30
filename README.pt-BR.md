@@ -5,8 +5,8 @@
 <p align="center"><b>Seu Windows, sem o excesso.</b><br>Barra de tarefas, Explorador de Arquivos, pesquisa de arquivos e Gerenciador de Tarefas reescritos em Rust: nativos, leves e rápidos.</p>
 
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/releases/latest"><img src="https://img.shields.io/github/v/release/HuhDept/WinRust?style=for-the-badge&logo=github&label=release&color=B7410E" alt="Latest release"></a>
-  <a href="https://github.com/HuhDept/WinRust/releases"><img src="https://img.shields.io/github/downloads/HuhDept/WinRust/total?style=for-the-badge&label=downloads&color=0078D4" alt="Downloads"></a>
+  <a href="https://github.com/Andyzqy/WinRust/releases/latest"><img src="https://img.shields.io/github/v/release/Andyzqy/WinRust?style=for-the-badge&logo=github&label=release&color=B7410E" alt="Latest release"></a>
+  <a href="https://github.com/Andyzqy/WinRust/releases"><img src="https://img.shields.io/github/downloads/Andyzqy/WinRust/total?style=for-the-badge&label=downloads&color=0078D4" alt="Downloads"></a>
   <a href="https://trendshift.io/repositories/364300?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-364300"><picture><source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/364300/daily?language=Rust&amp;theme=dark"><img src="https://trendshift.io/api/badge/trendshift/repositories/364300/daily?language=Rust" alt="WinRust | Trendshift" width="127" height="28"></picture></a>
   <a href="https://github.com/HuhDept/WinRust/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/HuhDept/WinRust/build.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=build" alt="Build"></a>
   <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/releases/latest"><b>Baixar WinRust.exe</b></a> ·
+  <a href="https://github.com/Andyzqy/WinRust/releases/latest"><b>Baixar WinRust.exe</b></a> ·
   <a href="#instalação">Instalação</a> ·
   <a href="#o-que-é-instalado">O que é instalado</a> ·
   <a href="#benchmark">Benchmark</a> ·
@@ -29,6 +29,8 @@
   <a href="CODE_SIGNING.md">Code signing policy</a>
 </p>
 
+<p align="center"><a href="https://github.com/HuhDept/WinRust">Repositório original (HuhDept/WinRust)</a> · <a href="https://github.com/HuhDept/WinRust/releases">Versões originais</a></p>
+
 <p align="center"><a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a> · <a href="README.ja.md">日本語</a> · <b>Português (Brasil)</b> · <a href="README.zh.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文（台灣）</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.de.md">Deutsch</a></p>
 
 <p align="center"><img src="docs/screenshots/taskbar.webp" alt="Área de trabalho do WinRust no estilo Normal: Rust Explorer e Configurações sobre um papel de parede azul e laranja, com a barra embaixo mostrando ícones de apps, CPU e memória" width="100%"></p>
@@ -36,7 +38,7 @@
 > [!WARNING]
 > **Leia isto primeiro.** O WinRust desativa a Pesquisa do Windows, oculta a barra de tarefas e pode desativar o Explorer como shell. O exe não tem assinatura de código, então o SmartScreen vai avisar. O instalador tenta criar antes um ponto de restauração (o Windows só o cria com a Proteção do Sistema ativada, no máximo um a cada 24 horas), então teste primeiro em uma máquina reserva ou em uma VM.
 >
-> Baixe somente pelo [GitHub Releases](https://github.com/HuhDept/WinRust/releases); `winrust.com` não é nosso.
+> Baixe somente pelo [GitHub Releases](https://github.com/Andyzqy/WinRust/releases); `winrust.com` não é nosso.
 
 <details>
 <summary><b>Índice</b></summary>
@@ -89,7 +91,7 @@
 
 ## Instalação
 
-1. Baixe o `WinRust.exe` da [última versão](https://github.com/HuhDept/WinRust/releases/latest) (Windows 10/11, x64).
+1. Baixe o `WinRust.exe` da [última versão](https://github.com/Andyzqy/WinRust/releases/latest) (Windows 10/11, x64).
 2. Execute-o como administrador.
 3. A janela é uma pequena área de trabalho: cada janela nela, e a barra de tarefas, é um componente. Clique nos que quiser e em **Instalar**. Em um sistema sem o WinRust, a análise de disco, o visualizador de fotos e as Configurações já vêm escolhidos: não substituem nem removem nada no Windows. Clique em um componente instalado para removê-lo. Antes de substituir ou remover algo no Windows, o instalador diz o que vai mudar e pergunta. Eles são instalados na ordem certa; um que falhe ou seja ignorado não impede os outros, e no fim cada janela mostra o seu resultado.
 

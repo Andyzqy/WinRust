@@ -5,8 +5,8 @@
 <p align="center"><b>你的 Windows，去掉臃肿。</b><br>用 Rust 重写任务栏、文件资源管理器、文件搜索和任务管理器：原生、轻巧、快速。</p>
 
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/releases/latest"><img src="https://img.shields.io/github/v/release/HuhDept/WinRust?style=for-the-badge&logo=github&label=release&color=B7410E" alt="Latest release"></a>
-  <a href="https://github.com/HuhDept/WinRust/releases"><img src="https://img.shields.io/github/downloads/HuhDept/WinRust/total?style=for-the-badge&label=downloads&color=0078D4" alt="Downloads"></a>
+  <a href="https://github.com/Andyzqy/WinRust/releases/latest"><img src="https://img.shields.io/github/v/release/Andyzqy/WinRust?style=for-the-badge&logo=github&label=release&color=B7410E" alt="Latest release"></a>
+  <a href="https://github.com/Andyzqy/WinRust/releases"><img src="https://img.shields.io/github/downloads/Andyzqy/WinRust/total?style=for-the-badge&label=downloads&color=0078D4" alt="Downloads"></a>
   <a href="https://trendshift.io/repositories/364300?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-364300"><picture><source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/364300/daily?language=Rust&amp;theme=dark"><img src="https://trendshift.io/api/badge/trendshift/repositories/364300/daily?language=Rust" alt="WinRust | Trendshift" width="127" height="28"></picture></a>
   <a href="https://github.com/HuhDept/WinRust/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/HuhDept/WinRust/build.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=build" alt="Build"></a>
   <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/releases/latest"><b>下载 WinRust.exe</b></a> ·
+  <a href="https://github.com/Andyzqy/WinRust/releases/latest"><b>下载 WinRust.exe</b></a> ·
   <a href="#安装">安装</a> ·
   <a href="#装了些什么">包含内容</a> ·
   <a href="#基准测试">基准测试</a> ·
@@ -29,6 +29,8 @@
   <a href="CODE_SIGNING.md">Code signing policy</a>
 </p>
 
+<p align="center"><a href="https://github.com/HuhDept/WinRust">原仓库 (HuhDept/WinRust)</a> · <a href="https://github.com/HuhDept/WinRust/releases">原仓库 Release</a></p>
+
 <p align="center"><a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a> · <a href="README.ja.md">日本語</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <b>简体中文</b> · <a href="README.zh-TW.md">繁體中文（台灣）</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.de.md">Deutsch</a></p>
 
 <p align="center"><img src="docs/screenshots/taskbar.webp" alt="正常主题下的 WinRust 桌面：蓝橙色壁纸上的 Rust Explorer 和设置，底部任务栏显示应用图标、CPU 与内存" width="100%"></p>
@@ -36,7 +38,7 @@
 > [!WARNING]
 > **请先读这里。** WinRust 会关闭 Windows 搜索、隐藏任务栏，还可以把资源管理器当作外壳关掉。exe 没有代码签名，SmartScreen 会报警。安装程序会先尝试创建还原点（仅在开启“系统保护”时有效，且 24 小时内最多一个），所以仍建议先在一台备用机器或虚拟机里试。
 >
-> 请只从 [GitHub Releases](https://github.com/HuhDept/WinRust/releases) 下载；`winrust.com` 与本项目无关。
+> 请只从 [GitHub Releases](https://github.com/Andyzqy/WinRust/releases) 下载；`winrust.com` 与本项目无关。
 
 <details>
 <summary><b>目录</b></summary>
@@ -89,7 +91,7 @@
 
 ## 安装
 
-1. 从[最新版本](https://github.com/HuhDept/WinRust/releases/latest)下载 `WinRust.exe`（Windows 10/11，x64）。
+1. 从[最新版本](https://github.com/Andyzqy/WinRust/releases/latest)下载 `WinRust.exe`（Windows 10/11，x64）。
 2. 以管理员身份运行它。
 3. 安装窗口是一个小桌面：上面的每个窗口以及任务栏都是一个组件。点击想要的组件，然后按 **安装**。在没有 WinRust 的系统上，磁盘分析、图片查看器和设置已预先选中：它们不替换也不删除 Windows 的任何东西。点击已安装的组件即可移除它。在替换或删除 Windows 的任何东西之前，安装程序会说明将更改什么并询问。组件会按正确顺序安装；某个失败或被跳过不会中断其它组件，最后每个窗口都会显示自己的结果。
 

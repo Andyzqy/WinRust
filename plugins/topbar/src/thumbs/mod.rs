@@ -130,6 +130,7 @@ mod cards;
 mod dirty;
 mod icons;
 mod preview_draw;
+mod preview_drag;
 mod preview_state;
 mod preview_click;
 mod preview_wnd;

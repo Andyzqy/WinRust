@@ -24,8 +24,24 @@ unsafe fn preview(hwnd: HWND) {
         return;
     }
     let cx = at_monitor(hwnd, || if crate::mac_dock() { dock::button_cx(hwnd, h) } else { button_cx(hwnd, h) });
-    if !cx.is_some_and(|cx| crate::thumbs::show_preview_on(hwnd, h, cx, wins_here(hwnd, h))) {
-        crate::thumbs::hide_preview(); // another button's
+    if cx.is_some_and(|cx| crate::thumbs::show_preview_on(hwnd, h, cx, wins_here(hwnd, h))) { return; }
+    crate::thumbs::hide_preview();
+    if let Some(cx) = cx {
+        at_monitor(hwnd, || {
+            let mut bar = RECT::default();
+            if GetWindowRect(hwnd, &mut bar) == 0 { return; }
+            tray::hover::start(hwnd, None, h, app_tip_cell(bar, cx, vert()));
+        });
+    }
+}
+
+// button_cx returns a screen coordinate; the hover anchor needs a client rectangle.
+fn app_tip_cell(bar: RECT, cx: i32, vertical: bool) -> RECT {
+    let cell = RECT { left: 0, top: 0, right: bar.right - bar.left, bottom: bar.bottom - bar.top };
+    if vertical {
+        RECT { top: cx - bar.top, bottom: cx - bar.top, ..cell }
+    } else {
+        RECT { left: cx - bar.left, right: cx - bar.left, ..cell }
     }
 }
 
@@ -290,6 +306,17 @@ pub(super) unsafe extern "system" fn proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: 
         _ => return DefWindowProcW(hwnd, msg, wp, lp),
     }
     0
+}
+
+#[cfg(test)]
+#[test]
+fn app_tip_uses_local_pixels_on_offset_monitors() {
+    let bar = RECT { left: -2560, top: -60, right: 0, bottom: 0 };
+    let cell = app_tip_cell(bar, -2300, false);
+    assert_eq!((cell.left, cell.right, cell.top, cell.bottom), (260, 260, 0, 60));
+    let bar = RECT { left: 2560, top: -1440, right: 2608, bottom: 0 };
+    let cell = app_tip_cell(bar, -1100, true);
+    assert_eq!((cell.left, cell.right, cell.top, cell.bottom), (0, 48, 340, 340));
 }
 
 #[cfg(test)]

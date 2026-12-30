@@ -26,7 +26,7 @@ pub(super) unsafe fn release_pv(state: &mut PvState) {
     }
 }
 
-unsafe fn register_one_thumb(host: HWND, w: HWND, area: RECT) -> Option<Thumbnail> {
+pub(super) unsafe fn register_one_thumb(host: HWND, w: HWND, area: RECT) -> Option<Thumbnail> {
     let mut affinity = WDA_NONE;
     if GetWindowDisplayAffinity(w, &mut affinity) != 0 && affinity != WDA_NONE {
         return None;
@@ -145,7 +145,9 @@ pub(super) unsafe fn paint_pv(host: HWND, p: &PvState) {
             frame.opaque(sep, 0);
         }
     }
-    for (k, (card, c)) in p.cards.iter().zip(&p.rects).enumerate() {
+    let lifted = super::preview_drag::lifted().filter(|&i| i < p.cards.len());
+    for k in (0..p.cards.len()).filter(|&i| Some(i) != lifted).chain(lifted) {
+        let (card, c) = (&p.cards[k], &p.rects[k]);
         if !rects_intersect(inflate_rect(*c, pad), paint) {
             continue;
         }
@@ -172,7 +174,7 @@ pub(super) unsafe fn paint_pv(host: HWND, p: &PvState) {
                 if wants && crate::flash_phase() {
                     fill(mem, dot, BAD, dot_d);
                 }
-                if on {
+                if on && lifted != Some(k) {
                     let hot = close_hot(host, c);
                     if hot {
                         fill(mem, x, 0x001C_2BC4, sc(4));

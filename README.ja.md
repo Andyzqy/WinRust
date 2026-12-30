@@ -5,8 +5,8 @@
 <p align="center"><b>Windows を、もっと速く、もっと軽く。</b><br>タスク バー、エクスプローラー、ファイル検索、タスク マネージャーを Rust で再構築。ネイティブで小さく、速い。</p>
 
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/releases/latest"><img src="https://img.shields.io/github/v/release/HuhDept/WinRust?style=for-the-badge&logo=github&label=release&color=B7410E" alt="Latest release"></a>
-  <a href="https://github.com/HuhDept/WinRust/releases"><img src="https://img.shields.io/github/downloads/HuhDept/WinRust/total?style=for-the-badge&label=downloads&color=0078D4" alt="Downloads"></a>
+  <a href="https://github.com/Andyzqy/WinRust/releases/latest"><img src="https://img.shields.io/github/v/release/Andyzqy/WinRust?style=for-the-badge&logo=github&label=release&color=B7410E" alt="Latest release"></a>
+  <a href="https://github.com/Andyzqy/WinRust/releases"><img src="https://img.shields.io/github/downloads/Andyzqy/WinRust/total?style=for-the-badge&label=downloads&color=0078D4" alt="Downloads"></a>
   <a href="https://trendshift.io/repositories/364300?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-364300"><picture><source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/364300/daily?language=Rust&amp;theme=dark"><img src="https://trendshift.io/api/badge/trendshift/repositories/364300/daily?language=Rust" alt="WinRust | Trendshift" width="127" height="28"></picture></a>
   <a href="https://github.com/HuhDept/WinRust/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/HuhDept/WinRust/build.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=build" alt="Build"></a>
   <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/releases/latest"><b>WinRust.exe をダウンロード</b></a> ·
+  <a href="https://github.com/Andyzqy/WinRust/releases/latest"><b>WinRust.exe をダウンロード</b></a> ·
   <a href="#インストール">インストール</a> ·
   <a href="#インストールされるもの">インストール内容</a> ·
   <a href="#ベンチマーク">ベンチマーク</a> ·
@@ -29,6 +29,8 @@
   <a href="CODE_SIGNING.md">Code signing policy</a>
 </p>
 
+<p align="center"><a href="https://github.com/HuhDept/WinRust">元のリポジトリ (HuhDept/WinRust)</a> · <a href="https://github.com/HuhDept/WinRust/releases">元のリリース</a></p>
+
 <p align="center"><a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a> · <b>日本語</b> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文（台灣）</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.de.md">Deutsch</a></p>
 
 <p align="center"><img src="docs/screenshots/taskbar.webp" alt="ノーマル スタイルの WinRust デスクトップ。青とオレンジの壁紙の上に Rust Explorer と設定、下部のバーにアプリ アイコンと CPU、メモリを表示" width="100%"></p>
@@ -36,7 +38,7 @@
 > [!WARNING]
 > **最初にお読みください。** WinRust は Windows 検索を無効にし、タスクバーを隠し、シェルとしてのエクスプローラーを無効にすることもできます。exe にはコード署名がないため、SmartScreen が警告を表示します。インストーラーは先に復元ポイントの作成を試みます (システムの保護が有効な場合のみ、24 時間に 1 回まで)。まず予備のマシンか VM で試してください。
 >
-> ダウンロードは [GitHub Releases](https://github.com/HuhDept/WinRust/releases) からのみ。`winrust.com` は当プロジェクトとは無関係です。
+> ダウンロードは [GitHub Releases](https://github.com/Andyzqy/WinRust/releases) からのみ。`winrust.com` は当プロジェクトとは無関係です。
 
 <details>
 <summary><b>目次</b></summary>
@@ -89,7 +91,7 @@
 
 ## インストール
 
-1. [最新リリース](https://github.com/HuhDept/WinRust/releases/latest)から `WinRust.exe` をダウンロードします (Windows 10/11、x64)。
+1. [最新リリース](https://github.com/Andyzqy/WinRust/releases/latest)から `WinRust.exe` をダウンロードします (Windows 10/11、x64)。
 2. 管理者として実行します。
 3. ウィンドウは小さなデスクトップになっていて、その上の各ウィンドウとタスクバーがそれぞれコンポーネントです。欲しいものをクリックして **インストール** を押します。WinRust が入っていないシステムでは、ディスク分析、フォト ビューアー、設定が最初から選ばれています。これらは Windows のものを何も置き換えず削除もしません。インストール済みのものをクリックすると削除の対象になります。Windows の何かを置き換えたり削除したりする前に、何が変わるかを表示して確認します。正しい順序でインストールされ、失敗またはスキップされたものがあっても他は止まらず、最後に各ウィンドウに結果が表示されます。
 

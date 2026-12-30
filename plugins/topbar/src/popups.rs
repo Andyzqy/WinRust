@@ -160,6 +160,11 @@ pub(super) unsafe fn show_tip(s: String, cx: i32, buttons: bool) -> bool {
     show_tip_at(s, cx, buttons, None)
 }
 
+thread_local! {
+    // WM_PAINT can arrive after the secondary bar has restored the main scale.
+    static TIP_SCALE: Cell<f32> = const { Cell::new(0.0) };
+}
+
 pub(super) unsafe fn show_tip_at(s: String, cx: i32, buttons: bool, anchor: Option<tray::hover::Anchor>) -> bool {
     let osd = anchor.is_none() && VOL_OSD_PENDING.load(Relaxed) && s == vol_tip() && !buttons;
     if osd {
@@ -194,7 +199,8 @@ pub(super) unsafe fn show_tip_at(s: String, cx: i32, buttons: bool, anchor: Opti
     SelectObject(dc, of);
     DeleteObject(f);
     ReleaseDC(tw, dc);
-    let (w, h) = (tw_px + sc(16), th_px + sc(10));
+    TIP_SCALE.set(display_scale());
+    let (w, h) = (tw_px + 2 * sc(8), th_px + 2 * sc(5));
     TIP.set(s);
     TIP_BTNS.set(Vec::new());
     if let Some(anchor) = anchor {

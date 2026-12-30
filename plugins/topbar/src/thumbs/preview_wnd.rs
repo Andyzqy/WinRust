@@ -105,6 +105,7 @@ pub(super) unsafe fn layout_cards(pv: HWND, cards: Vec<PreviewCard>, cx: i32, bt
 }
 
 unsafe fn layout_with_media(pv: HWND, cards: Vec<PreviewCard>, cx: i32, media: Vec<bool>, tb: Vec<Vec<TbButton>>, btns: Vec<i32>) {
+    super::preview_drag::reset(pv);
     let group_n = cards.iter().filter(|c| c.is_group()).count();
     let win_n = cards.len() - group_n;
     let pad = sc(GAP);
@@ -164,7 +165,7 @@ pub(crate) unsafe fn preview_open_on_bar(bar: HWND) -> bool {
 pub(crate) unsafe fn hide_preview() {
     let prev_bar = PV_BAR.get();
     let was_open = PV_BTN.get() != NONE || (!PVWND.get().is_null() && IsWindowVisible(PVWND.get()) != 0);
-    if DRAG_CARD.take().is_some() && GetCapture() == PVWND.get() { ReleaseCapture(); }
+    super::preview_drag::reset(PVWND.get());
     let pv = PVWND.get();
     if !pv.is_null() && IsWindowVisible(pv) != 0 {
         KillTimer(pv, 1);
@@ -203,6 +204,7 @@ pub(crate) unsafe extern "system" fn pv_proc(hwnd: HWND, msg: u32, wp: WPARAM, l
         WM_MOUSEACTIVATE => return MA_NOACTIVATE as isize,
         CARD_ICON_READY => take_exe_icons(),
         PV_MEDIA_REFRESH => {
+            if super::preview_drag::defer_media() { return 0; }
             if IsWindowVisible(hwnd) == 0 { return 0; }
             let (cards, had_media, cx, btns) = PV.with_borrow(|p| (p.cards.clone(), p.media.clone(), p.cx, p.btns.clone()));
             if cards.is_empty() { return 0; }
@@ -223,12 +225,16 @@ pub(crate) unsafe extern "system" fn pv_proc(hwnd: HWND, msg: u32, wp: WPARAM, l
                 InvalidateRect(hwnd, null(), 0);
             }
         }
-        WM_LBUTTONDOWN => super::preview_state::begin_drag(hwnd, x, y),
+        WM_LBUTTONDOWN => {
+            super::preview_drag::finish_motion(hwnd);
+            super::preview_state::begin_drag(hwnd, x, y);
+        }
         WM_CAPTURECHANGED | WM_CANCELMODE => {
-            DRAG_CARD.set(None);
+            if DRAG_CARD.take().is_some() { super::preview_drag::finish_motion(hwnd); }
             if msg == WM_CANCELMODE && GetCapture() == hwnd { ReleaseCapture(); }
         }
         WM_MOUSEMOVE => {
+            if super::preview_drag::motion(hwnd, x, y) { return 0; }
             let (old_sel, new_sel, old_mh, new_mh) = PV.with_borrow_mut(|p| {
                 let (old_sel, old_mh) = (p.sel, p.media_hot);
                 let k = card_at(&p.rects, x, y);
@@ -253,7 +259,10 @@ pub(crate) unsafe extern "system" fn pv_proc(hwnd: HWND, msg: u32, wp: WPARAM, l
                 if !bar.is_null() { InvalidateRect(bar, null(), 0); }
             }
         }
+        WM_LBUTTONUP if super::preview_drag::drop_card(hwnd, x, y) => {}
+        WM_MBUTTONUP if DRAG_CARD.get().is_some() => {}
         WM_LBUTTONUP | WM_MBUTTONUP => release(hwnd, msg, x, y),
+        WM_TIMER if wp == super::preview_drag::TIMER => super::preview_drag::tick(hwnd),
         WM_TIMER if wp == 1 => {
             if DRAG_CARD.get().is_some() && GetCapture() == hwnd { return 0; }
             let mut pt = POINT { x: 0, y: 0 };

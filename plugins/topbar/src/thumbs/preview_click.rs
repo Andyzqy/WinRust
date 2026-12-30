@@ -1,25 +1,11 @@
 //! A button released over the previews: drop a dragged card, a media or thumbnail button, close, or bring forward.
 
 use super::*;
-use super::preview_state::{DRAG_CARD, PV, PV_AWAY, PV_BAR, PV_HOLD, PreviewCard, PreviewHold, move_card};
+use super::preview_state::{PV, PV_AWAY, PV_BAR, PV_HOLD, PreviewCard, PreviewHold};
 use super::preview_wnd::layout_cards;
 use super::thumbbar;
 
 pub(super) unsafe fn release(hwnd: HWND, msg: u32, x: i32, y: i32) {
-    if msg == WM_LBUTTONUP && let Some((source, sx, sy)) = DRAG_CARD.take() {
-        if GetCapture() == hwnd { ReleaseCapture(); }
-        if (sx - x).abs() >= sc(4) || (sy - y).abs() >= sc(4) {
-            let (mut cards, mut btns, cx, to) = PV.with_borrow(|p| (p.cards.clone(), p.btns.clone(), p.cx, card_at(&p.rects, x, y)));
-            let from = cards.iter().position(|c| c.window_hwnd() == Some(source));
-            if to.is_some_and(|k| move_card(&mut cards, source, k)) && let Some(f) = from {
-                let b = btns.remove(f);
-                btns.insert(to.unwrap().min(btns.len()), b);
-                crate::buttons::order_previews(&cards.iter().filter_map(PreviewCard::window_hwnd).collect::<Vec<_>>());
-                layout_cards(hwnd, cards, cx, btns);
-            }
-            return;
-        }
-    }
     if msg == WM_LBUTTONUP && PV_HOLD.get() == PreviewHold::WaitingRelease {
         // a header click released over a card (e.g. top bar or multi-row grid) must not pick or close that window
         PV_HOLD.set(PreviewHold::Hover);

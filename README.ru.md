@@ -5,8 +5,8 @@
 <p align="center"><b>Windows без лишнего.</b><br>Панель задач, Проводник, поиск файлов и диспетчер задач, переписанные на Rust: нативно, компактно и быстро.</p>
 
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/releases/latest"><img src="https://img.shields.io/github/v/release/HuhDept/WinRust?style=for-the-badge&logo=github&label=release&color=B7410E" alt="Latest release"></a>
-  <a href="https://github.com/HuhDept/WinRust/releases"><img src="https://img.shields.io/github/downloads/HuhDept/WinRust/total?style=for-the-badge&label=downloads&color=0078D4" alt="Downloads"></a>
+  <a href="https://github.com/Andyzqy/WinRust/releases/latest"><img src="https://img.shields.io/github/v/release/Andyzqy/WinRust?style=for-the-badge&logo=github&label=release&color=B7410E" alt="Latest release"></a>
+  <a href="https://github.com/Andyzqy/WinRust/releases"><img src="https://img.shields.io/github/downloads/Andyzqy/WinRust/total?style=for-the-badge&label=downloads&color=0078D4" alt="Downloads"></a>
   <a href="https://trendshift.io/repositories/364300?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-364300"><picture><source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/364300/daily?language=Rust&amp;theme=dark"><img src="https://trendshift.io/api/badge/trendshift/repositories/364300/daily?language=Rust" alt="WinRust | Trendshift" width="127" height="28"></picture></a>
   <a href="https://github.com/HuhDept/WinRust/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/HuhDept/WinRust/build.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=build" alt="Build"></a>
   <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/releases/latest"><b>Скачать WinRust.exe</b></a> ·
+  <a href="https://github.com/Andyzqy/WinRust/releases/latest"><b>Скачать WinRust.exe</b></a> ·
   <a href="#установка">Установка</a> ·
   <a href="#что-ставится">Что ставится</a> ·
   <a href="#бенчмарк">Бенчмарк</a> ·
@@ -29,6 +29,8 @@
   <a href="CODE_SIGNING.md">Code signing policy</a>
 </p>
 
+<p align="center"><a href="https://github.com/HuhDept/WinRust">Исходный репозиторий (HuhDept/WinRust)</a> · <a href="https://github.com/HuhDept/WinRust/releases">Релизы оригинала</a></p>
+
 <p align="center"><a href="README.md">English</a> · <b>Русский</b> · <a href="README.uk.md">Українська</a> · <a href="README.ja.md">日本語</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文（台灣）</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.de.md">Deutsch</a></p>
 
 <p align="center"><img src="docs/screenshots/taskbar.webp" alt="Рабочий стол WinRust в стиле «Обычный»: Rust Explorer и Параметры на сине-оранжевых обоях, внизу панель со значками программ, загрузкой ЦП и памяти" width="100%"></p>
@@ -36,7 +38,7 @@
 > [!WARNING]
 > **Сначала прочитайте.** WinRust отключает поиск Windows, прячет панель задач и может отключить Проводник как оболочку. Exe не подписан, поэтому SmartScreen покажет предупреждение. Перед установкой установщик пытается создать точку восстановления (Windows делает её только при включённой защите системы и не чаще раза в сутки), поэтому сначала попробуйте на запасной машине или в виртуалке.
 >
-> Скачивайте только из [GitHub Releases](https://github.com/HuhDept/WinRust/releases); `winrust.com` не наш.
+> Скачивайте только из [GitHub Releases](https://github.com/Andyzqy/WinRust/releases); `winrust.com` не наш.
 
 <details>
 <summary><b>Содержание</b></summary>
@@ -89,7 +91,7 @@
 
 ## Установка
 
-1. Скачайте `WinRust.exe` из [последнего релиза](https://github.com/HuhDept/WinRust/releases/latest) (Windows 10/11, x64).
+1. Скачайте `WinRust.exe` из [последнего релиза](https://github.com/Andyzqy/WinRust/releases/latest) (Windows 10/11, x64).
 2. Запустите от имени администратора.
 3. Окно установщика это маленький рабочий стол: каждое окно на нём и панель задач это компонент. Щёлкните по нужным и нажмите **Установить**. На системе без WinRust уже выбраны анализ диска, просмотр фото и параметры: они ничего в Windows не заменяют и не удаляют. Щёлкните по установленному компоненту, чтобы удалить его. Прежде чем что-то в Windows заменить или удалить, установщик покажет, что изменится, и спросит. Компоненты ставятся в правильном порядке; упавший или пропущенный не останавливает остальные, а в конце каждое окно показывает свой результат.
 

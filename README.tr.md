@@ -5,8 +5,8 @@
 <p align="center"><b>Gereksiz yüklerden arınmış Windows.</b><br>Görev çubuğu, Dosya Gezgini, dosya arama ve Görev Yöneticisi Rust ile yeniden yazıldı. Windows’ta doğrudan çalışan küçük ve hızlı araçlar.</p>
 
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/releases/latest"><img src="https://img.shields.io/github/v/release/HuhDept/WinRust?style=for-the-badge&logo=github&label=sürüm&color=B7410E" alt="Son sürüm"></a>
-  <a href="https://github.com/HuhDept/WinRust/releases"><img src="https://img.shields.io/github/downloads/HuhDept/WinRust/total?style=for-the-badge&label=indirme&color=0078D4" alt="İndirmeler"></a>
+  <a href="https://github.com/Andyzqy/WinRust/releases/latest"><img src="https://img.shields.io/github/v/release/Andyzqy/WinRust?style=for-the-badge&logo=github&label=sürüm&color=B7410E" alt="Son sürüm"></a>
+  <a href="https://github.com/Andyzqy/WinRust/releases"><img src="https://img.shields.io/github/downloads/Andyzqy/WinRust/total?style=for-the-badge&label=indirme&color=0078D4" alt="İndirmeler"></a>
   <a href="https://trendshift.io/repositories/364300?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-364300"><picture><source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/364300/daily?language=Rust&amp;theme=dark"><img src="https://trendshift.io/api/badge/trendshift/repositories/364300/daily?language=Rust" alt="WinRust | Trendshift" width="127" height="28"></picture></a>
   <a href="https://github.com/HuhDept/WinRust/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/HuhDept/WinRust/build.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=derleme" alt="Derleme"></a>
   <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-katıl-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/releases/latest"><b>WinRust.exe dosyasını indir</b></a> ·
+  <a href="https://github.com/Andyzqy/WinRust/releases/latest"><b>WinRust.exe dosyasını indir</b></a> ·
   <a href="#kurulum">Kurulum</a> ·
   <a href="#hangi-bileşenler-kuruluyor">Bileşenler</a> ·
   <a href="#performans-ölçümleri">Performans ölçümleri</a> ·
@@ -29,6 +29,8 @@
   <a href="CODE_SIGNING.md">Kod imzalama politikası</a>
 </p>
 
+<p align="center"><a href="https://github.com/HuhDept/WinRust">Orijinal depo (HuhDept/WinRust)</a> · <a href="https://github.com/HuhDept/WinRust/releases">Orijinal sürümler</a></p>
+
 <p align="center"><a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a> · <a href="README.ja.md">日本語</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文（台灣）</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <b>Türkçe</b> · <a href="README.de.md">Deutsch</a></p>
 
 <p align="center"><img src="docs/screenshots/taskbar.webp" alt="Normal stilinde WinRust masaüstü. Mavi ve turuncu duvar kâğıdının üzerinde Rust Explorer ve Ayarlar, altta uygulama simgelerini, işlemciyi ve belleği gösteren çubuk" width="100%"></p>
@@ -36,7 +38,7 @@
 > [!WARNING]
 > **Başlamadan önce okuyun.** WinRust, Windows Search hizmetini devre dışı bırakır, görev çubuğunu gizler ve Explorer’ın Windows kabuğu olarak çalışmasını durdurabilir. Çalıştırılabilir dosyada kod imzası bulunmadığından SmartScreen uyarı verir. Kurulum programı önce bir geri yükleme noktası oluşturmaya çalışır. Windows bunu yalnızca Sistem Koruması açıksa ve 24 saatte en fazla bir kez yapar. Bu nedenle WinRust’ı önce yedek bir bilgisayarda veya sanal makinede deneyin.
 >
-> Yalnızca [GitHub sürümlerinden](https://github.com/HuhDept/WinRust/releases) indirin. `winrust.com` bize ait değil.
+> Yalnızca [GitHub sürümlerinden](https://github.com/Andyzqy/WinRust/releases) indirin. `winrust.com` bize ait değil.
 
 > [!IMPORTANT]
 > **Yapay zekâ eğitimi hakkında.** Anthropic’in WinRust’ı veya ürettiğimiz herhangi bir içeriği model eğitiminde kullanmasına izin vermiyoruz. Bu kapsamda kod, belgeler, sorun kayıtları, çekme istekleri ve yorumlar da yer alır. [Açıklamanın tamamını okuyun](ANTHROPIC-AI-TRAINING-REFUSAL.md).
@@ -87,7 +89,7 @@
 
 ## Kurulum
 
-1. [En son sürümden](https://github.com/HuhDept/WinRust/releases/latest) `WinRust.exe` dosyasını indirin (Windows 10 veya 11, x64).
+1. [En son sürümden](https://github.com/Andyzqy/WinRust/releases/latest) `WinRust.exe` dosyasını indirin (Windows 10 veya 11, x64).
 2. Dosyayı yönetici olarak çalıştırın.
 3. Kurulum penceresi küçük bir masaüstüne benzer. Her pencere ve görev çubuğu birer bileşeni temsil eder. İstediklerinizi seçip **Yükle (Install)** düğmesine basın. WinRust kurulu değilse disk analizi, fotoğraf görüntüleyici ve Ayarlar önceden seçilidir. Bunlar Windows’ta hiçbir şeyi değiştirmez veya kaldırmaz. Kurulu bir bileşeni kaldırmak için üzerine tıklayın. Kurulum programı Windows’ta bir öğeyi değiştirmeden veya kaldırmadan önce ne yapacağını açıklayıp onay ister. Bileşenler bağımlılık sırasına göre kurulur. Bir bileşenin atlanması veya kurulamaması diğerlerini etkilemez. İşlem sonunda her pencere kendi sonucunu gösterir.
 

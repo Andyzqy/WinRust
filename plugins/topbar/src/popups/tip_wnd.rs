@@ -45,6 +45,16 @@ pub(crate) unsafe extern "system" fn tip_proc(hwnd: HWND, msg: u32, wp: WPARAM, 
     if msg != WM_PAINT {
         return DefWindowProcW(hwnd, msg, wp, lp);
     }
+    if !shot::notice_on() && TIP_OSD.get().is_none() && TIP_SCALE.get() > 0.0 {
+        let previous = SCALE.replace(TIP_SCALE.get());
+        let result = paint_tip(hwnd);
+        SCALE.set(previous);
+        return result;
+    }
+    paint_tip(hwnd)
+}
+
+unsafe fn paint_tip(hwnd: HWND) -> LRESULT {
     let mut ps: PAINTSTRUCT = zeroed();
     let wdc = BeginPaint(hwnd, &mut ps);
     let mut r: RECT = zeroed();

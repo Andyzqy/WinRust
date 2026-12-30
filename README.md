@@ -1,3 +1,10 @@
+> [!NOTE]
+> **自用修改版声明**：本仓库是我基于 WinRust 修改的非官方版本，仅供个人自用，我不将其用于商业用途。
+>
+> **Personal edition:** I maintain this unofficial version of WinRust for personal use only and do not use it commercially.
+>
+> [原版 / Original](https://github.com/HuhDept/WinRust) · [HuhDept/WinRust Releases](https://github.com/HuhDept/WinRust/releases)
+
 <p align="center"><img src="assets/logo.svg" alt="WinRust" width="120"></p>
 
 <h1 align="center">WinRust</h1>

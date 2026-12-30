@@ -1,3 +1,8 @@
+> [!NOTE]
+> **Not:** WinRust’ın bu gayriresmî sürümünü kişisel kullanımım için değiştirdim. Ticari amaçla kullanmıyorum.
+>
+> [HuhDept/WinRust](https://github.com/HuhDept/WinRust) · [HuhDept/WinRust Releases](https://github.com/HuhDept/WinRust/releases)
+
 <p align="center"><img src="assets/logo.svg" alt="WinRust" width="120"></p>
 
 <h1 align="center">WinRust</h1>

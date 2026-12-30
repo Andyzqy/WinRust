@@ -1,3 +1,8 @@
+> [!NOTE]
+> **Примечание:** Это неофициальная версия WinRust с моими изменениями для личного пользования. Я не использую её в коммерческих целях.
+>
+> [HuhDept/WinRust](https://github.com/HuhDept/WinRust) · [HuhDept/WinRust Releases](https://github.com/HuhDept/WinRust/releases)
+
 <p align="center"><img src="assets/logo.svg" alt="WinRust" width="120"></p>
 
 <h1 align="center">WinRust</h1>

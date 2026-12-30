@@ -18,37 +18,16 @@ pub(crate) unsafe fn lang_target() -> HWND {
     focused_window(tid, app)
 }
 
-/// Consecutive queries without a label for the same window and layout before the indicator
-/// expires: one miss keeps the old value, a persistently unreadable IME must not show it forever.
-pub(super) const LANG_MISS_LIMIT: u32 = 4;
-
 pub(super) fn update_language_label(result: &(isize, isize, Option<String>)) -> bool {
-    let source = (result.0, result.1);
-    match &result.2 {
-        Some(label) => {
-            LANG_MISSES.set(0);
-            LANG_SOURCE.set(Some(source));
-            if LANG_LABEL.with_borrow(|shown| shown == label) {
-                return false;
-            }
-            LANG_LABEL.set(label.clone());
-            true
-        }
-        None if LANG_SOURCE.get() == Some(source) && LANG_MISSES.get() + 1 < LANG_MISS_LIMIT => {
-            LANG_MISSES.set(LANG_MISSES.get() + 1);
-            false
-        }
-        None => {
-            // a different source, or the same one missed too often: back to neutral
-            LANG_MISSES.set(0);
-            LANG_SOURCE.set(None);
-            if LANG_LABEL.with_borrow(|shown| shown == "—") {
-                return false;
-            }
-            LANG_LABEL.set("—".into());
-            true
-        }
-    }
+    // Keep the last readable mode across focus changes, but retry unknown sources.
+    let Some(label) = &result.2 else {
+        LANG_SOURCE.set(None);
+        return false;
+    };
+    LANG_SOURCE.set(Some((result.0, result.1)));
+    if LANG_LABEL.with_borrow(|shown| shown == label) { return false; }
+    LANG_LABEL.set(label.clone());
+    true
 }
 
 /// What timer 7 does after a layout switch was requested: `Done` when the layout changed, `Cancel` when
@@ -85,7 +64,7 @@ pub(super) const IMC_GETCONVERSIONMODE: WPARAM = 1;
 pub(super) const IMC_GETOPENSTATUS: WPARAM = 5;
 
 /// The mode marker for a Chinese or Japanese IME, from its open status and conversion flags.
-/// `None` means the query failed; the label then keeps its last value until it expires.
+/// `None` means the query failed; keep the last readable label.
 pub(super) fn ime_mode_label(primary: u16, query: impl Fn(WPARAM) -> Option<usize>) -> Option<&'static str> {
     if primary as u32 != LANG_CHINESE && primary as u32 != LANG_JAPANESE { return None; }
     if query(IMC_GETOPENSTATUS)? == 0 {
@@ -144,7 +123,7 @@ unsafe fn lang_name(target: HWND, layout: HKL) -> Option<String> {
             // No IME window: a Japanese keyboard still has "JPN"; a Chinese layout has no mode to show.
             return (primary as u32 == LANG_JAPANESE).then(|| layout_names(layout).1);
         }
-        // A live IME that fails to answer returns None so the label holds and then expires, never flapping to "JPN".
+        // A timeout is not a mode change.
         let query = |command: WPARAM| {
             let mut reply = 0;
             (SendMessageTimeoutW(ime, WM_IME_CONTROL, command, 0, SMTO_ABORTIFHUNG | SMTO_ERRORONEXIT, 50, &mut reply) != 0).then_some(reply)
@@ -225,6 +204,5 @@ thread_local! {
     pub(crate) static LANG_LABEL: RefCell<String> = const { RefCell::new(String::new()) };
     pub(super) static LANG_SOURCE: Cell<Option<(isize, isize)>> = const { Cell::new(None) };
     static LANG_POLL: Cell<u32> = const { Cell::new(LANG_IDLE_MS) }; // the period LANG_TIMER runs at
-    static LANG_MISSES: Cell<u32> = const { Cell::new(0) }; // consecutive label-less queries for LANG_SOURCE
     pub(crate) static SIG: Cell<(u64, u32)> = const { Cell::new((0, 0)) }; // (hash of the last painted state, ticks since the last repaint)
 }

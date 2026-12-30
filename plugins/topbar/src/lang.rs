@@ -20,7 +20,7 @@ use worker::LANG_FAST_MS;
 #[cfg(test)]
 use worker::{fast_poll_ime, is_ime_layout, poll_ms};
 #[cfg(test)]
-use worker::{IMC_GETCONVERSIONMODE, IMC_GETOPENSTATUS, LANG_MISS_LIMIT, LANG_SOURCE, ime_mode_label, update_language_label};
+use worker::{IMC_GETCONVERSIONMODE, IMC_GETOPENSTATUS, LANG_SOURCE, ime_mode_label, update_language_label};
 
 #[cfg(test)]
 mod tests {
@@ -112,45 +112,30 @@ fn ime_mode_follows_conversion() {
 }
 
 #[test]
-fn a_failed_japanese_ime_query_holds_the_mode_until_it_expires() {
-    use windows_sys::Win32::System::SystemServices::LANG_JAPANESE;
-    assert_eq!(ime_mode_label(LANG_JAPANESE as u16, |_| None), None, "a timed-out query yields no label");
-    let (target, layout) = (7, 0x0000_0411);
-    assert!(update_language_label(&(target, layout, Some("あ".into()))));
-    for _ in 1..LANG_MISS_LIMIT {
-        assert!(!update_language_label(&(target, layout, None)));
-        assert_eq!(LANG_LABEL.with_borrow(|s| s.clone()), "あ", "a transient miss keeps the last mode");
+fn unknown_mode_preserves_last_label_across_windows_until_recovery() {
+    for (layout, mode) in [(0x0804_0804, "中"), (0x0404_0404, "英"), (0x0411, "あ")] {
+        update_language_label(&(1, layout, Some(mode.into())));
+        for target in [1, 2] {
+            for _ in 0..20 {
+                assert!(!update_language_label(&(target, layout, None)));
+                LANG_LABEL.with_borrow(|s| assert_eq!(s, mode));
+                assert_eq!(LANG_SOURCE.get(), None);
+            }
+        }
+        assert!(!update_language_label(&(2, layout, Some(mode.into()))));
+        assert_eq!(LANG_SOURCE.get(), Some((2, layout)));
     }
-    assert!(update_language_label(&(target, layout, None)));
-    assert_eq!(LANG_LABEL.with_borrow(|s| s.clone()), "—", "repeated misses expire it instead of showing JPN");
+    assert!(update_language_label(&(2, 0x0804, Some("中".into()))));
+    assert!(!update_language_label(&(3, 0x0804, None)));
+    assert!(update_language_label(&(3, 0x0804, Some("英".into()))));
+    LANG_LABEL.with_borrow(|s| assert_eq!(s, "英"));
 }
 
 #[test]
-fn language_label_expires_after_repeated_misses() {
-    assert!(update_language_label(&(7, 42, Some("中".into()))));
-    for _ in 1..LANG_MISS_LIMIT {
-        assert!(!update_language_label(&(7, 42, None)), "a few misses keep the old label");
-        assert_eq!(LANG_LABEL.with_borrow(|shown| shown.clone()), "中");
-    }
-    assert!(update_language_label(&(7, 42, None)), "the last miss expires it");
-    assert_eq!(LANG_LABEL.with_borrow(|shown| shown.clone()), "—");
-    assert!(update_language_label(&(7, 42, Some("英".into()))), "the next good query restores a label");
-    assert_eq!(LANG_LABEL.with_borrow(|shown| shown.clone()), "英");
-}
-
-#[test]
-fn language_label_keeps_only_its_source_on_timeout() {
-    assert!(update_language_label(&(1, 42, Some("中".into()))));
-    assert_eq!(LANG_SOURCE.get(), Some((1, 42)));
-    assert!(!update_language_label(&(1, 42, None)));
-    assert_eq!(LANG_LABEL.with_borrow(|shown| shown.clone()), "中");
-    assert!(update_language_label(&(2, 42, None)));
-    assert_eq!(LANG_LABEL.with_borrow(|shown| shown.clone()), "—");
-    assert_eq!(LANG_SOURCE.get(), None);
-    assert!(!update_language_label(&(2, 42, None)));
-    assert!(update_language_label(&(1, 43, Some("英".into()))));
-    assert!(update_language_label(&(1, 42, None)));
-    assert_eq!(LANG_LABEL.with_borrow(|shown| shown.clone()), "—");
+fn missing_initial_mode_does_not_invent_a_label() {
+    assert!(!update_language_label(&(1, 0x0804, None)));
+    LANG_LABEL.with_borrow(|s| assert!(s.is_empty()));
+    assert!(update_language_label(&(1, 0x0804, Some("中".into()))));
 }
 
 #[test]

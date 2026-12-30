@@ -90,11 +90,19 @@ pub(crate) fn check_winrust_for_channel() {
     if winrust_common::install::update_channel() == winrust_common::install::UpdateChannel::Developer {
         super::winrust_channel::check_dev_builds_anon();
     } else {
-        check_winrust_unelevated();
+        check_stable(true);
     }
 }
 
 pub(crate) fn check_winrust_unelevated() {
+    check_stable(false);
+}
+
+fn apply_after_check(manual: bool, notify_only: bool, signed_assets: bool, failed: bool) -> bool {
+    manual && !notify_only && signed_assets && !failed
+}
+
+fn check_stable(manual: bool) {
     if super::winrust_channel_io::channel_op_busy() { return; }
     let known = current_wr_state().latest.filter(|v| winrust_common::install::parse_ver(v).is_some());
     let ep = {
@@ -117,7 +125,11 @@ pub(crate) fn check_winrust_unelevated() {
     let installed = winrust_version();
     let wait = winrust_common::install::dev_wait_baseline();
     std::thread::spawn(move || {
-        let res = winrust_common::install::check_latest_unelevated(&installed);
+        let mut has_pair = false;
+        let res = winrust_common::install::latest_stable_release().and_then(|release| {
+            has_pair = release.has_manifest_pair;
+            winrust_common::install::check_stable_candidate(&installed, release.version)
+        });
         if ep != WR_EPOCH.load(std::sync::atomic::Ordering::Acquire) {
             return; // discard stale Stable result after switching channels
         }
@@ -147,8 +159,17 @@ pub(crate) fn check_winrust_unelevated() {
                 note: e,
             },
         };
-        *WR_CHECK.lock().unwrap() = Some(next);
+        let apply = apply_after_check(manual, winrust_common::install::notify_only_enabled(), has_pair, next.is_error);
+        let target = next.latest.clone().filter(|_| apply);
+        {
+            let mut g = WR_CHECK.lock().unwrap();
+            if ep != WR_EPOCH.load(std::sync::atomic::Ordering::Acquire) { return; }
+            *g = Some(next);
+        }
         ping();
+        if let Some(v) = target {
+            super::winrust_apply::run_winrust_apply(v);
+        }
     });
 }
 
@@ -214,7 +235,7 @@ pub(crate) fn winrust_update_rows() -> Vec<Row> {
         if !st.busy && !super::winrust_channel_io::channel_op_busy() {
             r.push(Row::Item(
                 t!("Проверить обновления WinRust", "Check for WinRust updates", ar: "التحقق من تحديثات WinRust", ja: "WinRust の更新を確認", pt: "Procurar atualizações do WinRust", zh: "检查 WinRust 更新", es: "Buscar actualizaciones de WinRust", de: "Nach WinRust-Updates suchen", fr: "Rechercher des mises à jour de WinRust", tr: "WinRust güncellemelerini denetle", tw: "檢查 WinRust 更新", ko: "WinRust 업데이트 확인", uk: "Перевірити оновлення WinRust", pl: "Sprawdź aktualizacje WinRust").into(),
-                String::new(),
+                "Andyzqy/WinRust · GitHub Releases".into(),
                 Cmd::WinRustUpdate,
             ));
             if let Some(v) = st.latest.as_deref().filter(|v| winrust_common::install::parse_ver(v).is_some()) {
@@ -294,6 +315,15 @@ pub(crate) fn winrust_notify_only_on() -> Option<bool> {
 
 pub(crate) fn set_winrust_notify_only(on: bool) {
     run_winrust(if on { "autoupdate notify on" } else { "autoupdate notify off" });
+}
+
+#[test]
+fn only_a_successful_explicit_check_can_launch_the_verified_updater() {
+    assert!(apply_after_check(true, false, true, false));
+    assert!(!apply_after_check(false, false, true, false));
+    assert!(!apply_after_check(true, true, true, false));
+    assert!(!apply_after_check(true, false, false, false));
+    assert!(!apply_after_check(true, false, true, true));
 }
 
 #[cfg(test)]

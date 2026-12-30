@@ -1,4 +1,6 @@
 > [!NOTE]
+> **[변경 기록](CHANGELOG.md)**
+>
 > **안내**: 개인적으로 사용하기 위해 WinRust를 수정한 비공식 버전입니다. 저는 이 버전을 상업적으로 사용하지 않습니다.
 >
 > [HuhDept/WinRust](https://github.com/HuhDept/WinRust) · [HuhDept/WinRust Releases](https://github.com/HuhDept/WinRust/releases)

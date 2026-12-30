@@ -99,6 +99,19 @@ pub(crate) fn autoupdate_watch() -> Result<String, String> {
     if !internet_online() {
         return Ok("autoupdate watch: offline".into()); // the task only knows that some network is up
     }
+    // An installer-only release can be announced but cannot enter silent apply.
+    let release = i18n::install::latest_stable_release()?;
+    if !release.has_manifest_pair {
+        let latest = i18n::install::filter_stable_release(Some(release.version), Some(&tracked_version()),
+            i18n::install::dev_wait_baseline().as_deref(), i18n::install::update_channel());
+        if let Some(v) = latest {
+            save_state(Some(&v), &format!("Update available: {v}"));
+            remind(&v, Some(schedule::AGAIN));
+        } else {
+            save_state(None, "Up to date");
+        }
+        return Ok(String::new());
+    }
     if i18n::install::dev_wait_baseline().is_some() {
         let Some(v) = probe().inspect_err(|e| log(&format!("autoupdate watch (wait-stable): {e}")))? else {
             return Ok(String::new());

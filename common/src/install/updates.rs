@@ -2,8 +2,8 @@
 use super::write_update_state;
 use crate::{t, tf};
 
-/// Official signed releases base URL.
-pub const RELEASE_BASE: &str = "https://github.com/HuhDept/WinRust/releases";
+/// Stable releases only. Developer artifacts have separate trust and discovery rules.
+pub const RELEASE_BASE: &str = "https://github.com/Andyzqy/WinRust/releases";
 
 /// Releases carry x64 exes only. A build for another CPU must not take them: the updater would replace its native programs
 /// with emulated ones. Such a build is updated by building a newer one and running it.
@@ -218,35 +218,70 @@ pub fn friendly_update_error(raw: &str) -> String {
     raw.trim().to_string()
 }
 
-fn parse_manifest_http_response(ok: bool, stdout: &str, stderr: &str) -> Result<String, String> {
+const LATEST_API: &str = "https://api.github.com/repos/Andyzqy/WinRust/releases/latest";
+
+pub struct StableRelease {
+    pub version: String,
+    /// Asset names only; never proof of authenticity. The install engine verifies both files.
+    pub has_manifest_pair: bool,
+}
+
+fn parse_release(body: &str) -> Option<StableRelease> {
+    let json: serde_json::Value = serde_json::from_str(body).ok()?;
+    if json["draft"] != false || json["prerelease"] != false { return None; }
+    let tag = json["tag_name"].as_str()?;
+    // The first fork installer shipped with this tag but reports 0.9.1 internally.
+    let tag = if tag == "v0.9.1-preview-fix" { "v0.9.1" } else { tag };
+    let parts = parse_ver(tag)?;
+    if parts.len() != 3 { return None; }
+    let assets = json["assets"].as_array()?;
+    let has = |name: &str| assets.iter().any(|a| a["name"] == name && a["state"] == "uploaded" && a["size"].as_u64().is_some_and(|n| n > 0));
+    if !has("WinRust.exe") { return None; }
+    Some(StableRelease {
+        version: format!("v{}.{}.{}", parts[0], parts[1], parts[2]),
+        has_manifest_pair: has("manifest.txt") && has("manifest.sig"),
+    })
+}
+
+fn parse_release_http_response(ok: bool, stdout: &str, stderr: &str) -> Result<StableRelease, String> {
     let (body, code) = stdout.rsplit_once("\n__HTTP__").map_or((stdout, 0), |(b, c)| (b, c.trim().parse::<u16>().unwrap_or(0)));
     if code == 429 || code == 403 { return Err(friendly_update_error(&format!("GitHub HTTP {code} rate limit"))); }
-    if code == 404 { return Err(friendly_update_error("HTTP 404")); }
+    if code == 404 {
+        return Err(t!("Нет публичного доступа к выпуску Andyzqy/WinRust (404).",
+            "Cannot read the latest public Andyzqy/WinRust release (404). Check repository visibility and publication status.",
+            zh: "无法公开读取 Andyzqy/WinRust 的最新正式版（404）。请检查仓库可见性和发布状态。",
+            tw: "無法公開讀取 Andyzqy/WinRust 的最新正式版（404）。請檢查儲存庫可見性與發布狀態。").into());
+    }
     if code >= 500 { return Err(friendly_update_error(&format!("HTTP {code}"))); }
-    if !ok || (code != 0 && code >= 400) {
-        let msg = if !stderr.trim().is_empty() { stderr.trim().to_string() } else { format!("HTTP {code} {body}") };
+    if !ok || code != 200 {
+        let msg = if !stderr.trim().is_empty() { stderr.trim().to_string() } else { format!("HTTP {code}") };
         return Err(friendly_update_error(&msg));
     }
-    parse_manifest_version(body).ok_or_else(|| friendly_update_error(if !body.trim().is_empty() { body } else { "invalid manifest response" }))
+    parse_release(body).ok_or_else(|| t!("Неверный выпуск GitHub или отсутствует WinRust.exe", "Invalid GitHub release or missing WinRust.exe", zh: "GitHub 发布版本无效或缺少 WinRust.exe").into())
 }
 
-/// Fetches the latest Stable release version from `manifest.txt` over stdout (no temp files or state writes).
 pub fn latest_stable_version() -> Result<String, String> {
+    latest_stable_release().map(|r| r.version)
+}
+
+pub fn latest_stable_release() -> Result<StableRelease, String> {
     use std::os::windows::process::CommandExt;
     if !RELEASES_FIT_CPU { return Err(no_release_for_cpu()); }
-    let url = format!("{RELEASE_BASE}/latest/download/manifest.txt");
     let out = std::process::Command::new(crate::launch::system_program("curl.exe"))
-        .args(["-sSL", "--retry", "1", "--max-time", "15", "-w", "\n__HTTP__%{http_code}", &url])
+        .args(["-q", "-sS", "--max-filesize", "2097152", "--max-time", "15", "-w", "\n__HTTP__%{http_code}", LATEST_API])
         .args(crate::proxy::curl_args())
         .creation_flags(0x0800_0000).output().map_err(|e| friendly_update_error(&e.to_string()))?;
-    parse_manifest_http_response(out.status.success(), &String::from_utf8_lossy(&out.stdout), &String::from_utf8_lossy(&out.stderr))
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    parse_release_http_response(out.status.success(), &stdout, &String::from_utf8_lossy(&out.stderr))
 }
 
-/// Checks GitHub's latest release `manifest.txt` without administrator privileges.
-/// Strictly read-only (for showing whether an update is available before prompting UAC).
+/// Checks published GitHub metadata without downloading an installer.
 /// Full Ed25519 signature + SHA-256 verification still runs in the elevated updater before applying anything.
 pub fn check_latest_unelevated(installed_ver: &str) -> Result<Option<String>, String> {
-    let latest = latest_stable_version()?;
+    check_stable_candidate(installed_ver, latest_stable_version()?)
+}
+
+pub fn check_stable_candidate(installed_ver: &str, latest: String) -> Result<Option<String>, String> {
     if parse_ver(installed_ver.trim()).is_none() {
         return Err(t!(
             "Версия установленного WinRust не найдена.",
@@ -290,3 +325,61 @@ pub fn is_fullscreen_or_busy() -> bool {
     matches!(state, 2..=4)
 }
 
+
+#[cfg(test)]
+mod release_tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    #[ignore = "requires network and access to the fork"]
+    fn live_fork_release() {
+        let r = latest_stable_release().unwrap();
+        println!("{} manifest_pair={}", r.version, r.has_manifest_pair);
+    }
+
+    fn release(tag: &str) -> serde_json::Value {
+        json!({"tag_name":tag,"draft":false,"prerelease":false,
+            "assets":[{"name":"WinRust.exe","size":100,"state":"uploaded"}]})
+    }
+
+    #[test]
+    fn legacy_and_numeric_tags_compare_against_installed_version() {
+        for (tag, expected) in [("v0.9.1-preview-fix", false), ("v0.9.1", false), ("v0.8.9", false), ("v0.10.0", true)] {
+            let r = parse_release(&release(tag).to_string()).unwrap();
+            assert!(!r.has_manifest_pair);
+            assert_eq!(crate::install::stable_release_offered(&r.version, Some("0.9.1"), None, false,
+                crate::install::UpdateChannel::Stable), expected);
+        }
+        assert!(parse_ver("v0.9.1-preview-fix").is_none());
+    }
+
+    #[test]
+    fn requires_complete_assets_and_stable_metadata() {
+        let mut r = release("v0.9.2");
+        for name in ["manifest.txt", "manifest.sig"] {
+            r["assets"].as_array_mut().unwrap().push(json!({"name":name,"size":10,"state":"uploaded"}));
+            assert_eq!(parse_release(&r.to_string()).unwrap().has_manifest_pair, name == "manifest.sig");
+        }
+        for field in ["draft", "prerelease"] {
+            r[field] = json!(true);
+            assert!(parse_release(&r.to_string()).is_none());
+            r[field] = json!(false);
+        }
+        r["assets"][0]["name"] = json!("WinRust-arm64.exe");
+        assert!(parse_release(&r.to_string()).is_none());
+        for tag in ["v0.9.2-beta", "v1.2.3 --run", "dev", "v1.2.3.4"] {
+            assert!(parse_release(&release(tag).to_string()).is_none());
+        }
+    }
+
+    #[test]
+    fn http_errors_never_offer_a_release() {
+        let body = release("v0.9.2");
+        for code in [200, 403, 404, 429, 500] {
+            let response = format!("{body}\n__HTTP__{code}");
+            assert_eq!(parse_release_http_response(true, &response, "").is_ok(), code == 200);
+        }
+        assert!(parse_release_http_response(true, "not JSON\n__HTTP__200", "").is_err());
+    }
+}

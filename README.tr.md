@@ -1,4 +1,6 @@
 > [!NOTE]
+> **[Değişiklik günlüğü](CHANGELOG.md)**
+>
 > **Not:** WinRust’ın bu gayriresmî sürümünü kişisel kullanımım için değiştirdim. Ticari amaçla kullanmıyorum.
 >
 > [HuhDept/WinRust](https://github.com/HuhDept/WinRust) · [HuhDept/WinRust Releases](https://github.com/HuhDept/WinRust/releases)

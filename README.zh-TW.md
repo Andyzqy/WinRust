@@ -1,4 +1,6 @@
 > [!NOTE]
+> **[修改紀錄](CHANGELOG.md)**
+>
 > **聲明**：這是我基於 WinRust 修改的非官方版本，僅供個人自用，我不將其用於商業用途。
 >
 > [原版倉庫](https://github.com/HuhDept/WinRust) · [HuhDept/WinRust Releases](https://github.com/HuhDept/WinRust/releases)

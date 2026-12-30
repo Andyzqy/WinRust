@@ -2,6 +2,10 @@
 
 `plugin-launcher.exe` installs and removes plugins that replace parts of Windows. User docs: `README.md`, plans: `ROADMAP.md`.
 
+## Fork changelog
+
+For every change in this fork, add a dated entry to `CHANGELOG.md` in the same commit. Use Beijing time (YYYY-MM-DD HH:mm, UTC+8), describe the user-visible effect in Chinese, and keep newest entries first under 未发布 until release.
+
 ## Read first, by task
 
 Nested `AGENTS.md` files are loaded by most tools when you work in that folder; if yours does not, open the file yourself.

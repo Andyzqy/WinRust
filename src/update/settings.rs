@@ -29,6 +29,19 @@ pub(super) fn probe() -> Result<Option<String>, String> {
     if !i18n::install::RELEASES_FIT_CPU {
         return Err(i18n::install::no_release_for_cpu());
     }
+    let release = i18n::install::latest_stable_release()?;
+    if !release.has_manifest_pair {
+        // The standalone installer cannot apply a GitHub-only release. Do not offer an
+        // unverified version to callers that interpret Some(version) as ready to install.
+        let candidate = i18n::install::filter_stable_release(Some(release.version), Some(&tracked_version()),
+            i18n::install::dev_wait_baseline().as_deref(), i18n::install::update_channel());
+        return match candidate {
+            None => Ok(None),
+            Some(v) => Err(tf!("{v}: скачайте вручную с GitHub (Andyzqy/WinRust).",
+                "{v} is available for manual download from GitHub (Andyzqy/WinRust).",
+                zh: "发现新版本 {v}，请前往 GitHub（Andyzqy/WinRust）手动下载。").into()),
+        };
+    }
     let nonce = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos());
     let work = env::temp_dir().join(format!("winrust-vercheck-{}-{nonce}", std::process::id()));
     fs::create_dir(&work).map_err(|e| e.to_string())?;

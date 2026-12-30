@@ -53,7 +53,7 @@ pub use transition::{
 };
 pub use transition::write_atomic;
 pub use updates::{
-    RELEASE_BASE, RELEASES_FIT_CPU, check_latest_unelevated, friendly_update_error,
+    RELEASE_BASE, RELEASES_FIT_CPU, StableRelease, latest_stable_release, check_stable_candidate, check_latest_unelevated, friendly_update_error,
     is_fullscreen_or_busy, is_up_to_date, latest_stable_version, no_release_for_cpu,
     parse_apply_uri, parse_manifest_version, parse_ver, up_to_date,
 };
@@ -171,6 +171,7 @@ pub fn read_update_state() -> (Option<u64>, Option<String>, String) {
     let Ok(text) = fs::read_to_string(update_state_file()) else {
         return (None, None, String::new());
     };
+    if !text.lines().any(|line| line.strip_prefix("source=") == Some(RELEASE_BASE)) { return Default::default(); }
     parse_update_state(&text)
 }
 
@@ -180,7 +181,7 @@ pub fn write_update_state(checked_secs: u64, latest: Option<&str>, note: &str) -
     let path = update_state_file();
     let clean_latest = latest.filter(|v| parse_ver(v).is_some()).unwrap_or("");
     let clean_note = note.replace(['\r', '\n'], " ");
-    let body = format!("checked={checked_secs}\nlatest={clean_latest}\nnote={clean_note}\n");
+    let body = format!("source={RELEASE_BASE}\nchecked={checked_secs}\nlatest={clean_latest}\nnote={clean_note}\n");
     write_atomic(&path, &body)
 }
 

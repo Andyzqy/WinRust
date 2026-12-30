@@ -1,4 +1,6 @@
 > [!NOTE]
+> **[修改日志 / Changelog](CHANGELOG.md)**
+>
 > **自用修改版声明**：本仓库是我基于 WinRust 修改的非官方版本，仅供个人自用，我不将其用于商业用途。
 >
 > **Personal edition:** I maintain this unofficial version of WinRust for personal use only and do not use it commercially.

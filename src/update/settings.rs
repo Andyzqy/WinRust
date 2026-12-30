@@ -39,7 +39,7 @@ pub(super) fn probe() -> Result<Option<String>, String> {
             None => Ok(None),
             Some(v) => Err(tf!("{v}: скачайте вручную с GitHub (Andyzqy/WinRust).",
                 "{v} is available for manual download from GitHub (Andyzqy/WinRust).",
-                zh: "发现新版本 {v}，请前往 GitHub（Andyzqy/WinRust）手动下载。").into()),
+                zh: "发现新版本 {v}，请前往 GitHub（Andyzqy/WinRust）手动下载。", tw: "發現新版本 {v}，請前往 GitHub（Andyzqy/WinRust）手動下載。").into()),
         };
     }
     let nonce = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos());

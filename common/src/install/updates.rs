@@ -257,7 +257,7 @@ fn parse_release_http_response(ok: bool, stdout: &str, stderr: &str) -> Result<S
         let msg = if !stderr.trim().is_empty() { stderr.trim().to_string() } else { format!("HTTP {code}") };
         return Err(friendly_update_error(&msg));
     }
-    parse_release(body).ok_or_else(|| t!("Неверный выпуск GitHub или отсутствует WinRust.exe", "Invalid GitHub release or missing WinRust.exe", zh: "GitHub 发布版本无效或缺少 WinRust.exe").into())
+    parse_release(body).ok_or_else(|| t!("Неверный выпуск GitHub или отсутствует WinRust.exe", "Invalid GitHub release or missing WinRust.exe", zh: "GitHub 发布版本无效或缺少 WinRust.exe", tw: "GitHub 發行版本無效或缺少 WinRust.exe").into())
 }
 
 pub fn latest_stable_version() -> Result<String, String> {

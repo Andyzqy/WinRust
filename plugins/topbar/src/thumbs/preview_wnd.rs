@@ -48,7 +48,9 @@ pub(crate) unsafe fn show_preview_pinned(btn: i32, cx: i32) -> bool {
 
 unsafe fn show_preview_inner(btn: i32, cx: i32, pinned: bool, wins: Vec<HWND>, per: Vec<i32>) -> bool {
     // every card must stay mapped to its own button while dead windows drop and the seen order re-sorts them
-    let mut pairs: Vec<(HWND, i32)> = wins.into_iter().zip(per).collect();
+    // Combined buttons have no per-window mapping: all their windows belong to btn.
+    let buttons = per.into_iter().chain(std::iter::repeat(btn));
+    let mut pairs: Vec<(HWND, i32)> = wins.into_iter().zip(buttons).collect();
     pairs.retain(|(w, _)| IsWindow(*w) != 0);
     crate::buttons::in_seen_order_pairs(&mut pairs);
     let (wins, per): (Vec<HWND>, Vec<i32>) = pairs.into_iter().unzip();
